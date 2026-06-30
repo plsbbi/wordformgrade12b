@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài Tập Word Form Tương Tác (Câu 51-100) - Ms Lê Hằng English</title>
+    <!-- Nhúng Google Fonts hỗ trợ hiển thị tròn trịa, thân thiện chuẩn Duolingo -->
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- ĐỊNH NGHĨA BIẾN VÀ HỆ MÀU PASTEL + NEON GAMIFICATION --- */
+        :root {
+            --bg-gradient: linear-gradient(-45deg, #8854C0, #FECA57, #00C9A7, #FF7675, #48DBFB);
+            --correct-color: #00D26A;
+            --correct-shadow: #00A854;
+            --wrong-color: #FF4757;
+            --wrong-shadow: #D63031;
+            --card-bg: rgba(255, 255, 255, 0.96);
+            --text-main: #2d3436;
+        }
+
+        /* --- CẤU HÌNH NỀN LOANG CHUYỂN ĐỘNG (ANIMATED GRADIENT) --- */
+        * {
+            box-sizing: border-box;
+            font-family: 'Nunito', 'Quicksand', sans-serif;
+        }
+
+        body {
+            margin: 0;
+            padding: 10px 10px 40px 10px;
+            background: var(--bg-gradient);
+            background-size: 400% 400%;
+            animation: gradientMotion 16s ease infinite;
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        @keyframes gradientMotion {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* --- LỚP LAYER HỌA TIẾT SVG TRÔI NỔI ĐỘC LẬP --- */
+        #bg-pattern-layer {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .floating-shape {
+            position: absolute;
+            fill: rgba(255, 255, 255, 0.15);
+            animation: floatDrift 25s linear infinite alternate;
+        }
+
+        @keyframes floatDrift {
+            0% { transform: translate(0, 0) rotate(0deg) scale(0.8); }
+            100% { transform: translate(120px, 80px) rotate(360deg) scale(1.2); }
+        }
+
+        /* --- KHUNG GIAO DIỆN CHÍNH --- */
+        .wrapper {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            max-width: 780px;
+        }
+
+        /* --- TIÊU ĐỀ BÀI HỌC VÀ KHUNG THÔNG BÁO QUAN TRỌNG --- */
+        header {
+            text-align: center;
+            margin-bottom: 15px;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 10px 20px;
+            border-radius: 15px;
+            box-shadow: 0 8px 0px rgba(0,0,0,0.06);
+        }
+
+        header h5 {
+            margin: 0;
+            font-size: 1rem;
+            color: #6c5ce7;
+            font-weight: 900;
+            letter-spacing: 0.5px;
+        }
+
+        .alert-box {
+            background: #fff3cd;
+            border: 3px dashed #ffc107;
+            border-radius: 16px;
+            padding: 15px;
+            margin: 15px 0 25px 0;
+            box-shadow: 0 8px 0px #ffeaa7;
+            text-align: center;
+        }
+
+        .alert-title {
+            font-weight: 900;
+            color: #d63031;
+            font-size: 1.1rem;
+            margin-bottom: 6px;
+            display: block;
+        }
+
+        .alert-text {
+            font-weight: 700;
+            font-size: 0.95rem;
+            line-height: 1.4;
+            color: #2d3436;
+        }
+
+        .scroll-reminder {
+            display: inline-block;
+            margin-top: 8px;
+            font-style: italic;
+            color: #e84393;
+            font-weight: 900;
+        }
+
+        /* --- THIẾT KẾ CARD CÂU HỎI 3D --- */
+        .question-card {
+            background: var(--card-bg);
+            border-radius: 24px;
+            padding: 24px;
+            margin-bottom: 30px;
+            box-shadow: 0 12px 0px rgba(0, 0, 0, 0.08), 0 20px 25px rgba(0,0,0,0.05);
+            border: 3px solid #dfe6e9;
+            transition: transform 0.3s ease;
+            position: relative;
+        }
+
+        /* Hiệu ứng rung lắc khi trả lời sai */
+        .shake-animation {
+            animation: shake 0.4s ease;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-10px); }
+            40%, 80% { transform: translateX(10px); }
+        }
+
+        .q-header {
+            font-size: 1.15rem;
+            font-weight: 900;
+            color: #2c3e50;
+            margin-bottom: 18px;
+            line-height: 1.5;
+        }
+
+        /* --- HỆ THỐNG ĐÁP ÁN TRẮC NGHIỆM --- */
+        .choices-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 14px;
+        }
+
+        @media (min-width: 600px) {
+            .choices-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .choice-btn {
+            background: #ffffff;
+            border: 3px solid #e2e8f0;
+            border-radius: 18px;
+            padding: 14px 20px;
+            font-size: 1rem;
+            font-weight: 700;
+            text-align: left;
+            cursor: pointer;
+            outline: none;
+            box-shadow: 0 6px 0px #e2e8f0;
+            transition: transform 0.1s ease, background-color 0.2s ease;
+            display: flex;
+            align-items: center;
+        }
+
+        .choice-btn:hover:not(:disabled) {
+            transform: scale(1.02) translateY(-2px);
+            box-shadow: 0 8px 0px #cbd5e1;
+            border-color: #cbd5e1;
+        }
+
+        .choice-btn:active:not(:disabled) {
+            transform: translateY(4px);
+            box-shadow: 0 2px 0px #cbd5e1;
+        }
+
+        /* Trạng thái đúng/sai sau khi click */
+        .choice-btn.correct-ans {
+            background-color: var(--correct-color) !important;
+            color: white !important;
+            border-color: var(--correct-shadow) !important;
+            box-shadow: 0 4px 0px var(--correct-shadow) !important;
+        }
+
+        .choice-btn.wrong-ans {
+            background-color: var(--wrong-color) !important;
+            color: white !important;
+            border-color: var(--wrong-shadow) !important;
+            box-shadow: 0 4px 0px var(--wrong-shadow) !important;
+        }
+
+        .choice-btn:disabled {
+            cursor: not-allowed;
+        }
+
+        /* --- KHUNG GIẢI THÍCH SIÊU CHI TIẾT --- */
+        .explanation-container {
+            display: none;
+            margin-top: 18px;
+            background: #f8f9fa;
+            border-left: 6px solid #6c5ce7;
+            border-radius: 0 14px 14px 0;
+            padding: 16px;
+            animation: fadeIn 0.4s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .exp-heading {
+            font-weight: 900;
+            color: #6c5ce7;
+            font-size: 1.05rem;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .exp-step {
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .exp-step-title {
+            font-weight: 900;
+            color: #2d3436;
+            display: block;
+            margin-bottom: 2px;
+        }
+
+        /* --- NÚT NỘP BÀI TỔNG KẾT --- */
+        .submit-btn-wrap {
+            display: flex;
+            justify-content: center;
+            margin: 20px 0 50px 0;
+        }
+
+        .submit-final-btn {
+            background: linear-gradient(135deg, #ff7675, #6c5ce7);
+            color: white;
+            border: none;
+            font-size: 1.4rem;
+            font-weight: 900;
+            padding: 16px 50px;
+            border-radius: 25px;
+            cursor: pointer;
+            box-shadow: 0 8px 0px #4a3cb3;
+            transition: all 0.1s;
+        }
+
+        .submit-final-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 11px 0px #4a3cb3;
+        }
+
+        .submit-final-btn:active {
+            transform: translateY(6px);
+            box-shadow: 0 2px 0px #4a3cb3;
+        }
+
+        /* --- POPUP HIỂN THỊ KẾT QUẢ TỔNG HỢP --- */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            background: rgba(0,0,0,0.6);
+            z-index: 200;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal-card {
+            background: white;
+            max-width: 500px;
+            width: 100%;
+            border-radius: 28px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            border: 4px solid #6c5ce7;
+            animation: popUp 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        @keyframes popUp {
+            from { transform: scale(0.7); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .modal-score {
+            font-size: 3.5rem;
+            font-weight: 900;
+            color: #6c5ce7;
+            margin: 15px 0;
+        }
+
+        .modal-comment {
+            font-size: 1.1rem;
+            font-weight: 700;
+            line-height: 1.5;
+            color: #2d3436;
+            margin-bottom: 25px;
+        }
+
+        .close-modal-btn {
+            background: #00D26A;
+            color: white;
+            border: none;
+            font-size: 1.1rem;
+            font-weight: 900;
+            padding: 12px 30px;
+            border-radius: 15px;
+            cursor: pointer;
+            box-shadow: 0 5px 0 #00A854;
+        }
+
+        /* Canvas Pháo giấy full màn hình */
+        #confetti-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 150;
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="confetti-canvas"></canvas>
+    <div id="bg-pattern-layer"></div>
+
+    <div class="wrapper">
+        <header>
+            <h5>Giáo viên tạo: Ms Lê Hằng English</h5>
+        </header>
+
+        <div class="alert-box">
+            <span class="alert-title">⚠️ LỜI NHẮC CỰC KỲ QUAN TRỌNG ⚠️</span>
+            <span class="alert-text">
+                Chỉ có đọc kỹ giải thích ngay sau mỗi câu, sau đó ghi lại từ vựng/cấu trúc mới vào vở để học thì mới thực sự giỏi lên.<br>
+                Làm cho xong mà không đọc giải thích hay đọc qua loa không ghi chép thì chỉ tốn thời gian vô ích!
+            </span>
+            <br>
+            <span class="scroll-reminder">* Kéo tới đâu, làm tới đó! *</span>
+        </div>
+
+        <div id="quiz-container"></div>
+
+        <div class="submit-btn-wrap">
+            <button class="submit-final-btn" onclick="submitExam()">Nộp Bài Tổng Kết</button>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="result-modal">
+        <div class="modal-card">
+            <h2 style="margin:0; font-weight:900; color:#2d3436;">🎉 KẾT QUẢ CỦA CON 🎉</h2>
+            <div class="modal-score" id="score-text">0/0</div>
+            <div class="modal-comment" id="comment-text">Lời nhận xét...</div>
+            <button class="close-modal-btn" onclick="closeModal()">Làm lại bài thi</button>
+        </div>
+    </div>
+
+    <script>
+        /* --- KHỞI TẠO ÂM THANH QUA WEB AUDIO API KHÔNG DÙNG LINK NGOÀI --- */
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+        function playAudioFeedback(type) {
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+            const osc = audioCtx.createOscillator();
+            const gainNode = audioCtx.createGain();
+            osc.connect(gainNode);
+            gainNode.connect(audioCtx.destination);
+
+            if (type === 'correct') {
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(523.25, audioCtx.currentTime); 
+                gainNode.gain.setValueAtTime(0.3, audioCtx.currentTime);
+                osc.start();
+                osc.frequency.setValueAtTime(659.25, audioCtx.currentTime + 0.12); 
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.4);
+                osc.stop(audioCtx.currentTime + 0.4);
+            } else {
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(180, audioCtx.currentTime);
+                gainNode.gain.setValueAtTime(0.2, audioCtx.currentTime);
+                osc.start();
+                osc.frequency.linearRampToValueAtTime(90, audioCtx.currentTime + 0.25);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.35);
+                osc.stop(audioCtx.currentTime + 0.35);
+            }
+        }
+
+        /* --- THUẬT TOÁN SINH PHÁO GIẤY CONFETTI --- */
+        let confettiAnimationId;
+        function triggerConfettiEffect() {
+            const canvas = document.getElementById('confetti-canvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+            let particles = [];
+            const colors = ['#FF9FF3', '#FECA57', '#FF6B6B', '#48DBFB', '#1DD1A1', '#6c5ce7'];
+
+            for (let i = 0; i < 60; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height - canvas.height,
+                    r: Math.random() * 6 + 5,
+                    d: Math.random() * canvas.height,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    tilt: Math.random() * 10 - 5,
+                    tiltAngleIncremental: Math.random() * 0.05 + 0.02,
+                    tiltAngle: 0
+                });
+            }
+
+            function drawConfetti() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                let remaining = false;
+
+                particles.forEach((p) => {
+                    p.tiltAngle += p.tiltAngleIncremental;
+                    p.y += (Math.cos(p.d) + 3 + p.r / 2) / 2;
+                    p.x += Math.sin(p.tiltAngle);
+                    p.tilt = Math.sin(p.tiltAngle) * 12;
+
+                    if (p.y < canvas.height) { remaining = true; }
+
+                    ctx.beginPath();
+                    ctx.lineWidth = p.r;
+                    ctx.strokeStyle = p.color;
+                    ctx.moveTo(p.x + p.tilt + p.r / 2, p.y);
+                    ctx.lineTo(p.x + p.tilt, p.y + p.tilt + p.r / 2);
+                    ctx.stroke();
+                });
+
+                if (remaining) {
+                    confettiAnimationId = requestAnimationFrame(drawConfetti);
+                } else {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                }
+            }
+            cancelAnimationFrame(confettiAnimationId);
+            drawConfetti();
+        }
+
+        /* --- TỰ ĐỘNG SINH HỌA TIẾT SVG TRÊN NỀN --- */
+        function initBackgroundPatterns() {
+            const bgLayer = document.getElementById('bg-pattern-layer');
+            const paths = [
+                "M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z",
+                "M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M12,4A2,2 0 0,1 14,6A2,2 0 0,1 12,8A2,2 0 0,1 10,6A2,2 0 0,1 12,4M6,14A2,2 0 0,1 4,12A2,2 0 0,1 6,10A2,2 0 0,1 8,12A2,2 0 0,1 6,14M12,20A2,2 0 0,1 10,18A2,2 0 0,1 12,16A2,2 0 0,1 14,18A2,2 0 0,1 12,20M18,14A2,2 0 0,1 16,12A2,2 0 0,1 18,10A2,2 0 0,1 20,12A2,2 0 0,1 18,14Z"
+            ];
+            for(let i=0; i < 20; i++) {
+                const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+                svg.setAttribute("viewBox", "0 0 24 24");
+                svg.setAttribute("class", "floating-shape");
+                const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+                path.setAttribute("d", paths[Math.floor(Math.random() * paths.length)]);
+                svg.appendChild(path);
+                svg.style.width = Math.random() * 25 + 20 + "px";
+                svg.style.height = svg.style.width;
+                svg.style.left = Math.random() * 100 + "vw";
+                svg.style.top = Math.random() * 100 + "vh";
+                svg.style.animationDelay = Math.random() * -20 + "s";
+                svg.style.animationDuration = Math.random() * 15 + 15 + "s";
+                bgLayer.appendChild(svg);
+            }
+        }
+
+        /* --- DỮ LIỆU ĐỀ BÀI TOÀN VẸN 100% GỒM 50 CÂU WORD FORM CHUYỂN ĐỔI SANG ABCD VÀ GIẢI THÍCH 4 BƯỚC --- */
+        const quizDataRaw = [
+            {
+                heading: "Question 51: Despite her severe ___________ (DISABLE), she fulfilled her goals in life.",
+                choices: ["disability", "disabled", "disable", "disabling"],
+                correct: "disability",
+                explanation: {
+                    step1: "A. disability (n): sự tàn tật, sự khuyết tật.<br>B. disabled (adj): bị tàn tật, khuyết tật.<br>C. disable (v): làm bất lực, làm tàn phế.<br>D. disabling (adj): gây tàn phế.",
+                    step2: "Mặc dù bị khuyết tật nặng, cô ấy vẫn hoàn thành các mục tiêu trong cuộc sống.",
+                    step3: "Đứng sau tính từ 'severe' (nghiêm trọng) cần điền một danh từ đóng vai trò cụm danh từ sau giới từ 'Despite' (Mặc dù). Danh từ phù hợp ngữ cảnh là 'disability'.",
+                    step4: "Loại B và D vì là tính từ. Loại C vì là động từ nguyên mẫu, không phù hợp cấu trúc sau 'Despite + N/Phrase'."
+                }
+            },
+            {
+                heading: "Question 52: Being ___________ (EMPLOY) is the worst thing that can happen to someone.",
+                choices: ["unemployed", "employment", "employer", "employee"],
+                correct: "unemployed",
+                explanation: {
+                    step1: "A. unemployed (adj): thất nghiệp.<br>B. employment (n): việc làm, sự thuê mướn.<br>C. employer (n): chủ doanh nghiệp, người thuê lao động.<br>D. employee (n): người lao động, nhân viên.",
+                    step2: "Bị thất nghiệp là điều tồi tệ nhất có thể xảy ra với một ai đó.",
+                    step3: "Cấu trúc 'Being + adj' đóng vai trò danh động từ (Gerund phrase) làm chủ ngữ trong câu. Dựa vào từ 'worst thing' (điều tồi tệ nhất), ta cần tính từ mang nghĩa tiêu cực 'unemployed'.",
+                    step4: "Loại B, C, D vì chúng là danh từ, khi ghép vào cấu trúc 'Being + N' sẽ không tạo ra tầng ý nghĩa hợp lý cho câu này."
+                }
+            },
+            {
+                heading: "Question 53: If you buy presents in the summer your ___________ (SAVE) can be very high.",
+                choices: ["savings", "save", "saver", "safely"],
+                correct: "savings",
+                explanation: {
+                    step1: "A. savings (n-số nhiều): tiền tiết kiệm, khoản tiết kiệm.<br>B. save (v): tiết kiệm, cứu giúp.<br>C. saver (n): người tiết kiệm tiền.<br>D. safely (adv): một cách an toàn.",
+                    step2: "Nếu bạn mua quà tặng vào mùa hè, khoản tiền tiết kiệm của bạn có thể rất cao.",
+                    step3: "Đứng sau tính từ sở hữu 'your' và đứng trước trợ động từ 'can be' đóng vai trò làm chủ ngữ chính -> Cần một danh từ chỉ vật/tiền bạc số nhiều là 'savings'.",
+                    step4: "Loại B (động từ), D (trạng từ). Loại C (người tiết kiệm) không phù hợp ngữ cảnh đi với tính chất 'very high' (rất cao)."
+                }
+            },
+            {
+                heading: "Question 54: Due to the pilot's ___________ (GUIDE), the copilot managed to land safely.",
+                choices: ["guidance", "guide", "guided", "guidelines"],
+                correct: "guidance",
+                explanation: {
+                    step1: "A. guidance (n): sự hướng dẫn, sự dìu dắt.<br>B. guide (v/n): hướng dẫn / người hướng dẫn.<br>C. guided (adj): có hướng dẫn.<br>D. guidelines (n-số nhiều): các đường lối, nguyên tắc chỉ đạo.",
+                    step2: "Nhờ có sự hướng dẫn của phi công, phi công phụ đã hạ cánh an toàn.",
+                    step3: "Đứng sau cụm sở hữu cách 'the pilot's' cần một danh từ chỉ hành động/sự việc để bổ nghĩa. Từ phù hợp nhất là 'guidance'.",
+                    step4: "Loại B (chỉ người) và C (tính từ). Loại D mang nghĩa nguyên tắc văn bản chỉ đạo, không phù hợp hành động xử lý trên máy bay."
+                }
+            },
+            {
+                heading: "Question 55: It's important to also see the less ___________ (DESIRE) sides of the job.",
+                choices: ["desirable", "desire", "desirably", "desirous"],
+                correct: "desirable",
+                explanation: {
+                    step1: "A. desirable (adj): đáng mơ ước, đáng thèm muốn.<br>B. desire (n/v): sự khao khát / khao khát.<br>C. desirably (adv): một cách đáng thèm muốn.<br>D. desirous (adj): thèm muốn, khát khao (thường đi với of).",
+                    step2: "Điều quan trọng là cũng phải nhìn thấy những khía cạnh ít đáng mơ ước hơn của công việc.",
+                    step3: "Đứng trước danh từ số nhiều 'sides' (khía cạnh) và đứng sau từ chỉ mức độ 'less' -> Cần dùng một tính từ (adjective) chỉ đặc điểm khách quan là 'desirable'.",
+                    step4: "Loại B (danh từ), C (trạng từ). Loại D là tính từ mang nghĩa chủ động thể hiện mong muốn của con người, không dùng cho sự vật."
+                }
+            },
+            {
+                heading: "Question 56: I was surprised at his ___________ (REFUSE) to give up.",
+                choices: ["refusal", "refuse", "refused", "refusing"],
+                correct: "refusal",
+                explanation: {
+                    step1: "A. refusal (n): sự từ chối.<br>B. refuse (v): từ chối.<br>C. refused (v-ed): đã từ chối.<br>D. refusing (v-ing): đang từ chối.",
+                    step2: "Tôi đã rất ngạc nhiên trước sự từ chối bỏ cuộc của anh ấy.",
+                    step3: "Đứng sau tính từ sở hữu 'his' làm tân ngữ cho giới từ 'at' -> Cần điền một danh từ. Đuôi '-al' trong 'refusal' cấu thành danh từ từ động từ 'refuse'.",
+                    step4: "Loại B, C, D vì chúng đều là các dạng thức của động từ, không đúng chức năng từ loại sau tính từ sở hữu."
+                }
+            },
+            {
+                heading: "Question 57: Children are by nature ___________ (AWARE) of danger.",
+                choices: ["unaware", "aware", "awareness", "unawareness"],
+                correct: "unaware",
+                explanation: {
+                    step1: "A. unaware (adj): không nhận thức được, không biết đến.<br>B. aware (adj): có nhận thức, biết đến.<br>C. awareness (n): sự nhận thức.<br>D. unawareness (n): sự không nhận thức được.",
+                    step2: "Trẻ em vốn dĩ tự nhiên không nhận thức được sự nguy hiểm.",
+                    step3: "Đứng sau cấu trúc 'are by nature' (vốn dĩ tự nhiên thì) cần một tính từ. Dựa theo thực tế đời sống, trẻ nhỏ chưa có kỹ năng phòng tránh nên sẽ 'unaware of danger'.",
+                    step4: "Loại C, D vì là danh từ. Loại B sai về mặt ngữ nghĩa thực tế bối cảnh hiểm họa đối với trẻ em."
+                }
+            },
+            {
+                heading: "Question 58: She is always ___________ (RESPECT) towards her parents.",
+                choices: ["respectful", "respect", "respectable", "respectively"],
+                correct: "respectful",
+                explanation: {
+                    step1: "A. respectful (adj): tỏ lòng tôn kính, lễ phép.<br>B. respect (n/v): sự tôn trọng / tôn trọng.<br>C. respectable (adj): đáng kính trọng, đứng đắn.<br>D. respectively (adv): lần lượt là.",
+                    step2: "Cô ấy luôn luôn lễ phép và tôn kính đối với cha mẹ mình.",
+                    step3: "Đứng sau động từ tobe 'is' và trạng từ 'always' -> Cần một tính từ bổ nghĩa cho chủ ngữ chỉ người 'She'. Cụm 'be respectful towards someone' nghĩa là lễ phép với ai.",
+                    step4: "Loại B (danh từ/động từ), D (trạng từ). Loại C 'respectable' chỉ phẩm chất đáng kính của một người được xã hội công nhận, không hợp cấu trúc giới từ 'towards'."
+                }
+            },
+            {
+                heading: "Question 59: The hospital has the best medical ___________ (EQUIP) and fast ambulances.",
+                choices: ["equipment", "equip", "equipped", "equipping"],
+                correct: "equipment",
+                explanation: {
+                    step1: "A. equipment (n): thiết bị, trang thiết bị.<br>B. equip (v): trang bị.<br>C. equipped (adj): được trang bị.<br>D. equipping (v-ing): việc trang bị.",
+                    step2: "Bệnh viện có các trang thiết bị y tế tốt nhất và những xe cứu thương di chuyển nhanh chóng.",
+                    step3: "Vị trí cần điền danh từ đứng sau tính từ 'medical' để tạo thành cụm danh từ làm tân ngữ 'medical equipment' (trang thiết bị y tế).",
+                    step4: "Loại B (động từ), C (tính từ), D (dạng động từ) vì sai chức năng cấu tạo thành phần cụm danh từ trung tâm."
+                }
+            },
+            {
+                heading: "Question 60: You can relax in the comfortable ___________ (SURROUND) of the hotel.",
+                choices: ["surroundings", "surround", "surrounded", "surrounding"],
+                correct: "surroundings",
+                explanation: {
+                    step1: "A. surroundings (n-số nhiều): môi trường xung quanh, không gian bao quanh.<br>B. surround (v): bao quanh, vây quanh.<br>C. surrounded (adj/v-ed): bị bao quanh.<br>D. surrounding (adj): mang tính bao quanh.",
+                    step2: "Bạn có thể thư giãn trong không gian xung quanh thoải mái của khách sạn.",
+                    step3: "Đứng sau mạo từ 'the' và tính từ 'comfortable' cần điền một danh từ làm trung tâm. Cụm danh từ cố định luôn ở dạng số nhiều là 'surroundings'.",
+                    step4: "Loại B (động từ), C và D (tính từ) do không đúng chức năng từ loại làm danh từ đứng cuối cụm."
+                }
+            },
+            {
+                heading: "Question 61: The ___________ (ENTER) looked dark and there were hardly any other guests.",
+                choices: ["entrance", "enter", "entry", "entering"],
+                correct: "entrance",
+                explanation: {
+                    step1: "A. entrance (n): lối vào, cổng vào.<br>B. enter (v): đi vào.<br>C. entry (n): sự đi vào, danh mục ghi sổ.<br>D. entering (v-ing): hành động đi vào.",
+                    step2: "Lối vào trông có vẻ tối tăm và hầu như không có bất kỳ vị khách nào khác.",
+                    step3: "Đứng sau mạo từ 'the' và làm chủ ngữ chính cho động từ nối 'looked' -> Cần danh từ chỉ vật thể không gian kiến trúc là 'entrance'.",
+                    step4: "Loại B (động từ). Loại C 'entry' chỉ sự đi vào mang tính trừu tượng hoặc quyền gia nhập, không phù hợp tính chất quan sát 'looked dark' (trông tối tăm)."
+                }
+            },
+            {
+                heading: "Question 62: Artists must be ___________ (CREATE), otherwise they just repeat what they see or hear.",
+                choices: ["creative", "create", "creation", "creativity"],
+                correct: "creative",
+                explanation: {
+                    step1: "A. creative (adj): sáng tạo.<br>B. create (v): sáng tạo ra, tạo nên.<br>C. creation (n): sự sáng tạo, tác phẩm.<br>D. creativity (n): tính sáng tạo, óc sáng tạo.",
+                    step2: "Các nghệ sĩ phải sáng tạo, nếu không họ chỉ lặp lại những gì họ nhìn thấy hoặc nghe thấy.",
+                    step3: "Cấu trúc sau động từ khuyết thiếu 'must be + tính từ' nhằm mô tả phẩm chất đặc điểm của chủ ngữ người 'Artists'. Chọn tính từ 'creative'.",
+                    step4: "Loại B (động từ), C và D (danh từ) vì vi phạm lỗi cấu trúc ngữ pháp đứng sau hệ từ liên kết 'be'."
+                }
+            },
+            {
+                heading: "Question 63: Why are you so ___________ (CRITIC) of his work? He's just doing his best.",
+                choices: ["critical", "criticize", "criticism", "critic"],
+                correct: "critical",
+                explanation: {
+                    step1: "A. critical (adj): chỉ trích, phê phán.<br>B. criticize (v): chỉ trích, phê bình.<br>C. criticism (n): sự chỉ trích, lời phê bình.<br>D. critic (n): nhà phê bình.",
+                    step2: "Tại sao bạn lại quá chỉ trích công việc của anh ấy như vậy? Anh ấy chỉ đang cố gắng hết sức mình thôi mà.",
+                    step3: "Cấu trúc tính từ đi với giới từ: 'To be critical of something/someone' nghĩa là chỉ trích hay phê phán điều gì/ai đó.",
+                    step4: "Loại B (động từ), C và D (danh từ) do không thể đứng sau động từ tobe kết hợp với trạng từ mức độ 'so' tạo cấu trúc giới từ."
+                }
+            },
+            {
+                heading: "Question 64: Have you made up your mind? We need to know your ___________ (DECIDE) as soon as possible.",
+                choices: ["decision", "decide", "decisive", "decisively"],
+                correct: "decision",
+                explanation: {
+                    step1: "A. decision (n): quyết định, sự quyết định.<br>B. decide (v): quyết định.<br>C. decisive (adj): mang tính quyết định, quả quyết.<br>D. decisively (adv): một cách quả quyết.",
+                    step2: "Bạn đã đưa ra quyết định chưa? Chúng tôi cần biết quyết định của bạn càng sớm càng tốt.",
+                    step3: "Đứng sau tính từ sở hữu 'your' đóng vai trò làm tân ngữ trực tiếp cho động từ hành động 'know' -> Cần điền một danh từ là 'decision'.",
+                    step4: "Loại B (động từ), C (tính từ), D (trạng từ) do sai hoàn toàn về mặt chức năng phân loại từ học."
+                }
+            },
+            {
+                heading: "Question 65: He's too shy to look people ___________ (DIRECT) when he talks to them.",
+                choices: ["directly", "direct", "direction", "director"],
+                correct: "directly",
+                explanation: {
+                    step1: "A. directly (adv): một cách trực tiếp, thẳng thắn.<br>B. direct (adj/v): trực tiếp / hướng dẫn.<br>C. direction (n): hướng đi, sự chỉ dẫn.<br>D. director (n): đạo diễn, giám đốc.",
+                    step2: "Anh ấy quá nhút nhát để nhìn thẳng vào mọi người khi trò chuyện với họ.",
+                    step3: "Cần điền một trạng từ (adverb) đứng cuối câu để bổ nghĩa cách thức hành động cho động từ 'look' (nhìn người đối diện một cách trực tiếp).",
+                    step4: "Loại B (tính từ), C và D (danh từ) do không có khả năng bổ nghĩa cách thức cho động từ thường hành động."
+                }
+            },
+            {
+                heading: "Question 66: Have they put the Christmas ___________ (DECORATE) yet?",
+                choices: ["decorations", "decorate", "decorative", "decorator"],
+                correct: "decorations",
+                explanation: {
+                    step1: "A. decorations (n-số nhiều): đồ trang trí, các vật trang hoàng.<br>B. decorate (v): trang trí.<br>C. decorative (adj): mang tính trang trí.<br>D. decorator (n): người thợ trang trí.",
+                    step2: "Họ đã treo các đồ trang trí Giáng sinh lên chưa?",
+                    step3: "Đứng sau mạo từ 'the' và danh từ ghép 'Christmas' cần điền danh từ số nhiều chỉ vật thể 'decorations' làm tân ngữ trực tiếp cho động từ hành động 'put'.",
+                    step4: "Loại B (động từ), C (tính từ). Loại D danh từ chỉ người (thợ trang trí), không phù hợp hành động treo đặt lên ('put')."
+                }
+            },
+            {
+                heading: "Question 67: They put too many unnecessary ___________ (ADD) in food.",
+                choices: ["additives", "additions", "add", "additive"],
+                correct: "additives",
+                explanation: {
+                    step1: "A. additives (n-số nhiều): chất phụ gia thực phẩm.<br>B. additions (n-số nhiều): sự thêm vào, phần thêm.<br>C. add (v): cộng, thêm vào.<br>D. additive (n-số ít): chất phụ gia (dạng số ít).",
+                    step2: "Họ cho quá nhiều chất phụ gia không cần thiết vào trong thực phẩm.",
+                    step3: "Cụm danh từ đi kèm thuật ngữ thực phẩm: 'food additives' (chất phụ gia thực phẩm). Đứng sau lượng từ 'too many' bắt buộc phải là danh từ số nhiều, nên chọn 'additives'.",
+                    step4: "Loại C (động từ), D (số ít). Loại B 'additions' chỉ sự thêm vào nói chung, không mang nghĩa chuyên ngành chất phụ gia thực phẩm bối cảnh này."
+                }
+            },
+            {
+                heading: "Question 68: I ___________ (HONEST) think that there's no point in arguing with him. Just ignore him.",
+                choices: ["honestly", "honest", "honesty", "dishonest"],
+                correct: "honestly",
+                explanation: {
+                    step1: "A. honestly (adv): một cách thành thật, quả thực.<br>B. honest (adj): thành thật.<br>C. honesty (n): sự thành thật, lòng trung thực.<br>D. dishonest (adj): không trung thực.",
+                    step2: "Tôi thành thật nghĩ rằng chẳng có ích gì khi tranh luận với anh ta cả. Cứ lờ anh ta đi.",
+                    step3: "Vị trí đứng giữa chủ ngữ 'I' và động từ hành động nhận thức 'think' -> Cần dùng một trạng từ (adverb) bổ nghĩa mức độ tin cậy cho động từ.",
+                    step4: "Loại B, D (tính từ) và C (danh từ) vì không có chức năng vị trí đứng chèn trước động từ thường bổ nghĩa."
+                }
+            },
+            {
+                heading: "Question 69: Extraterrestrial life has not been ___________ (SCIENCE) proved yet.",
+                choices: ["scientifically", "scientific", "science", "scientist"],
+                correct: "scientifically",
+                explanation: {
+                    step1: "A. scientifically (adv): về mặt khoa học, một cách khoa học.<br>B. scientific (adj): thuộc về khoa học.<br>C. science (n): khoa học, ngành khoa học.<br>D. scientist (n): nhà khoa học.",
+                    step2: "Sự sống ngoài Trái Đất vẫn chưa được chứng minh một cách khoa học.",
+                    step3: "Vị trí nằm giữa trợ động từ bị động 'been' và động từ phân từ hai 'proved' -> Cần một trạng từ (adverb) để bổ nghĩa cho động từ phân từ đó.",
+                    step4: "Loại B (tính từ), C và D (danh từ) vì không đúng quy tắc vị trí từ loại trong cấu trúc thể bị động hoàn thành."
+                }
+            },
+            {
+                heading: "Question 70: Why don't you call the ___________ (ELECTRIC) if the lights don't work?",
+                choices: ["electrician", "electricity", "electric", "electrical"],
+                correct: "electrician",
+                explanation: {
+                    step1: "A. electrician (n): thợ điện, kỹ thuật viên điện.<br>B. electricity (n): điện, dòng điện.<br>C. electric (adj): chạy bằng điện.<br>D. electrical (adj): thuộc về điện.",
+                    step2: "Tại sao bạn không gọi thợ điện đến nếu như hệ thống đèn không hoạt động?",
+                    step3: "Cấu trúc sau hành động 'call the + Noun'. Dựa vào ngữ cảnh cần gọi một đối tượng con người đến sửa chữa, do đó chọn danh từ chỉ người 'electrician'.",
+                    step4: "Loại B danh từ chỉ vật thể năng lượng. Loại C, D là tính từ không đứng làm tân ngữ trực tiếp sau mạo từ."
+                }
+            },
+            {
+                heading: "Question 71: Music and television are forms of ___________ (ENTERTAIN)",
+                choices: ["entertainment", "entertain", "entertaining", "entertainer"],
+                correct: "entertainment",
+                explanation: {
+                    step1: "A. entertainment (n): sự giải trí, ngành giải trí.<br>B. entertain (v): giải trí, tiếp đãi.<br>C. entertaining (adj): có tính giải trí, thú vị.<br>D. entertainer (n): người biểu diễn giải trí.",
+                    step2: "Âm nhạc và truyền hình là các hình thức giải trí.",
+                    step3: "Cấu trúc ngữ pháp 'forms of + Noun' (các hình thức của cái gì). Vị trí sau giới từ 'of' cần điền một danh từ trừu tượng chỉ hoạt động tổng quát là 'entertainment'.",
+                    step4: "Loại B (động từ), C (tính từ). Loại D là danh từ chỉ người diễn viên, không hợp nghĩa số nhiều của các loại hình nghệ thuật đại chúng."
+                }
+            },
+            {
+                heading: "Question 72: The concert didn't live up to our ___________ (EXPECT)",
+                choices: ["expectations", "expect", "expectant", "expected"],
+                correct: "expectations",
+                explanation: {
+                    step1: "A. expectations (n-số nhiều): sự kỳ vọng, niềm mong mỏi.<br>B. expect (v): kỳ vọng, mong đợi.<br>C. expectant (adj): đang mong đợi.<br>D. expected (adj/v-ed): được kỳ vọng.",
+                    step2: "Buổi hòa nhạc đã không đáp ứng được những sự kỳ vọng của chúng tôi.",
+                    step3: "Cụm động từ cố định: 'live up to one's expectations' nghĩa là đáp ứng được sự kỳ vọng của ai đó. Đứng sau tính từ sở hữu 'our' điền danh từ số nhiều.",
+                    step4: "Loại B (động từ), C và D (tính từ) do vi phạm cấu trúc kết hợp từ loại đứng cuối cụm thành ngữ ngữ pháp."
+                }
+            },
+            {
+                heading: "Question 73: The electric company admitted their ___________ (RESPOND) for the blackout.",
+                choices: ["responsibility", "responsible", "responsibly", "irresponsibility"],
+                correct: "responsibility",
+                explanation: {
+                    step1: "A. responsibility (n): trách nhiệm, sự chịu trách nhiệm.<br>B. responsible (adj): có trách nhiệm.<br>C. responsibly (adv): một cách có trách nhiệm.<br>D. irresponsibility (n): sự vô trách nhiệm.",
+                    step2: "Công ty điện lực đã thừa nhận trách nhiệm của họ đối với sự cố mất điện diện rộng.",
+                    step3: "Cấu trúc 'admitted their + Noun' (thừa nhận cái gì của họ). Cần điền một danh từ mang ý nghĩa chịu trách nhiệm hành động pháp lý là 'responsibility'.",
+                    step4: "Loại B (tính từ), C (trạng từ). Loại D mang nghĩa tiêu cực (vô trách nhiệm) không phù hợp hành vi nhận lỗi bối cảnh đền bù."
+                }
+            },
+            {
+                heading: "Question 74: Did you use to have ___________ (ALLOW) as a child?",
+                choices: ["allowance", "allow", "allowed", "allowable"],
+                correct: "allowance",
+                explanation: {
+                    step1: "A. allowance (n): tiền tiêu vặt, khoản trợ cấp.<br>B. allow (v): cho phép.<br>C. allowed (v-ed): được cho phép.<br>D. allowable (adj): có thể chấp nhận.",
+                    step2: "Hồi còn nhỏ bạn có thường có tiền tiêu vặt không?",
+                    step3: "Đứng sau ngoại động từ sở hữu 'have' làm tân ngữ trực tiếp -> Cần điền một danh từ. Thuật ngữ 'pocket allowance' hoặc danh từ đơn lẻ chỉ tiền tiêu vặt trẻ em là 'allowance'.",
+                    step4: "Loại B (động từ), C và D (tính từ/phân từ) vì không thể giữ chức năng làm tân ngữ danh từ đứng cuối câu."
+                }
+            },
+            {
+                heading: "Question 75: I don't like those trousers, no matter how ___________ (FASHION) they are.",
+                choices: ["fashionable", "fashion", "fashionably", "old-fashioned"],
+                correct: "fashionable",
+                explanation: {
+                    step1: "A. fashionable (adj): hợp thời trang, thời thượng.<br>B. fashion (n): thời trang.<br>C. fashionably (adv): một cách hợp thời trang.<br>D. old-fashioned (adj): lỗi mốt, cổ hủ.",
+                    step2: "Tôi không thích chiếc quần đó, bất kể chúng có hợp thời trang đến mức nào đi chăng nữa.",
+                    step3: "Cấu trúc nhượng bộ: 'no matter how + adj + S + be'. Vị trí cần tính từ đứng sau cấu trúc chỉ mức độ, chọn tính từ tích cực gốc từ đề bài là 'fashionable'.",
+                    step4: "Loại B (danh từ), C (trạng từ). Loại D 'old-fashioned' tuy là tính từ nhưng mang nghĩa ngược lại hoàn toàn, làm câu lặp từ tối nghĩa."
+                }
+            },
+            {
+                heading: "Question 76: Life ___________ (EXPECT) varies according to country and gender",
+                choices: ["expectancy", "expectation", "expect", "expected"],
+                correct: "expectancy",
+                explanation: {
+                    step1: "A. expectancy (n): tuổi thọ, thời gian kỳ vọng sống.<br>B. expectation (n): sự mong đợi, kỳ vọng.<br>C. expect (v): mong đợi.<br>D. expected (adj): được mong đợi.",
+                    step2: "Tuổi thọ trung bình thay đổi tùy thuộc vào quốc gia và giới tính.",
+                    step3: "Thuật ngữ kinh tế xã hội cố định tạo thành danh từ ghép: 'Life expectancy' có nghĩa là tuổi thọ trung bình dự tính của con người.",
+                    step4: "Loại B 'expectation' là danh từ nhưng chỉ dùng cho tâm lý mong đợi cơ hội, không ghép thành từ vựng chỉ tuổi thọ. Loại C, D sai từ loại."
+                }
+            },
+            {
+                heading: "Question 77: We need to find a ___________ (SOLVE) to the problem as soon as possible.",
+                choices: ["solution", "solve", "solvent", "solvable"],
+                correct: "solution",
+                explanation: {
+                    step1: "A. solution (n): giải pháp, cách giải quyết.<br>B. solve (v): giải quyết.<br>C. solvent (n/adj): chất dung môi / có khả năng chi trả.<br>D. solvable (adj): có thể giải quyết được.",
+                    step2: "Chúng tôi cần tìm một giải pháp cho vấn đề này càng sớm càng tốt.",
+                    step3: "Đứng sau mạo từ đơn 'a' và đứng trước giới từ chỉ đối tượng 'to' -> Cần điền danh từ chỉ phương án xử lý là 'solution' (a solution to a problem).",
+                    step4: "Loại B (động từ), C (dung môi hóa học không hợp nghĩa), D (tính từ) do sai chức năng ngữ pháp mạo từ đứng đầu."
+                }
+            },
+            {
+                heading: "Question 78: Juan speaks English fluently and makes very few ___________ (GRAMMAR) mistakes.",
+                choices: ["grammatical", "grammar", "grammatically", "grammarian"],
+                correct: "grammatical",
+                explanation: {
+                    step1: "A. grammatical (adj): thuộc về ngữ pháp.<br>B. grammar (n): ngữ pháp.<br>C. grammatically (adv): về mặt ngữ pháp.<br>D. grammarian (n): nhà ngữ pháp học.",
+                    step2: "Juan nói tiếng Anh rất trôi chảy và phạm rất ít lỗi ngữ pháp.",
+                    step3: "Cần điền một tính từ đứng trước để bổ nghĩa tính chất cho danh từ số nhiều 'mistakes'. Ta có cụm cố định 'grammatical mistakes' (lỗi ngữ pháp).",
+                    step4: "Loại B, D (danh từ) và C (trạng từ) không thực hiện đúng chức năng từ loại đứng bổ trợ trước danh từ."
+                }
+            },
+            {
+                heading: "Question 79: The teacher keeps a record of every student's ___________ (ATTEND)",
+                choices: ["attendance", "attend", "attendant", "attendee"],
+                correct: "attendance",
+                explanation: {
+                    step1: "A. attendance (n): sự chuyên cần, sự có mặt điểm danh.<br>B. attend (v): tham dự, có mặt.<br>C. attendant (n): người phục vụ.<br>D. attendee (n): người tham gia hội thảo.",
+                    step2: "Giáo viên lưu giữ hồ sơ theo dõi sự chuyên cần điểm danh của mỗi học sinh.",
+                    step3: "Đứng sau cấu trúc sở hữu cách 'every student's' cần một danh từ chỉ hành vi học tập chuyên cần của học sinh, đáp án đúng là 'attendance'.",
+                    step4: "Loại B (động từ). Loại C và D tuy là danh từ nhưng chỉ đối tượng con người, không phù hợp hành động ghi chép sổ sách dữ liệu ('keeps a record')."
+                }
+            },
+            {
+                heading: "Question 80: Don't be afraid of the dog. He's absolutely ___________ (HARM)",
+                choices: ["harmless", "harmful", "harm", "harmlessly"],
+                correct: "harmless",
+                explanation: {
+                    step1: "A. harmless (adj): vô hại, lành tính.<br>B. harmful (adj): có hại, nguy hiểm.<br>C. harm (n/v): sự tổn hại / gây hại.<br>D. harmlessly (adv): một cách vô hại.",
+                    step2: "Đừng sợ chú chó đó. Chú ta hoàn toàn vô hại thôi mà.",
+                    step3: "Đứng sau động từ tobe 'is' và trạng từ nhấn mạnh 'absolutely' -> Cần một tính từ. Dựa trên lời khuyên 'Don't be afraid' (Đừng sợ) chứng tỏ chú chó an toàn -> chọn tính từ đuôi phủ định '-less' là 'harmless'.",
+                    step4: "Loại B vì mang nghĩa nguy hiểm, trái ngược ngữ cảnh trấn an. Loại C, D sai chức năng phân loại học."
+                }
+            },
+            {
+                heading: "Question 81: The company is trying hard to improve customer ___________ (SATISFY).",
+                choices: ["satisfaction", "satisfy", "satisfied", "satisfactory"],
+                correct: "satisfaction",
+                explanation: {
+                    step1: "A. satisfaction (n): sự thỏa mãn, sự hài lòng.<br>B. satisfy (v): làm hài lòng.<br>C. satisfied (adj): cảm thấy hài lòng.<br>D. satisfactory (adj): thỏa đáng, tốt đẹp.",
+                    step2: "Công ty đang cố gắng hết sức để cải thiện sự hài lòng của khách hàng.",
+                    step3: "Cần điền một danh từ đứng cuối kết hợp danh từ 'customer' tạo thành danh từ ghép làm tân ngữ cho ngoại động từ 'improve': 'customer satisfaction' (sự hài lòng của khách hàng).",
+                    step4: "Loại B (động từ), C và D (tính từ) do không đáp ứng đúng yêu cầu từ loại đứng làm tân ngữ cấu trúc."
+                }
+            },
+            {
+                heading: "Question 82: Measures were taken around the world to ___________ (TIGHT) airport security after the 11 September attacks",
+                choices: ["tighten", "tight", "tightness", "tightly"],
+                correct: "tighten",
+                explanation: {
+                    step1: "A. tighten (v): thắt chặt, siết chặt.<br>B. tight (adj): chặt, khít.<br>C. tightness (n): độ chặt, sự nghiêm ngặt.<br>D. tightly (adv): một cách chặt chẽ.",
+                    step2: "Các biện pháp đã được thực hiện trên toàn thế giới để thắt chặt an ninh sân bay sau vụ tấn công ngày 11 tháng 9.",
+                    step3: "Cấu trúc chỉ mục đích hành động động từ: 'to + V (nguyên thể)' (để làm gì). Do đó vị trí này bắt buộc phải điền động từ nguyên mẫu 'tighten'.",
+                    step4: "Loại B (tính từ), C (danh từ), D (trạng từ) vì hoàn toàn không đáp ứng công thức chỉ mục đích hệ câu."
+                }
+            },
+            {
+                heading: "Question 83: We're going to change our suppliers as they have become very ___________ (RELY) in the last year.",
+                choices: ["unreliable", "reliable", "rely", "reliability"],
+                correct: "unreliable",
+                explanation: {
+                    step1: "A. unreliable (adj): không đáng tin cậy.<br>B. reliable (adj): đáng tin cậy.<br>C. rely (v): dựa dẫm, phụ thuộc.<br>D. reliability (n): độ tin cậy.",
+                    step2: "Chúng tôi sẽ thay đổi nhà cung cấp của mình vì họ đã trở nên rất không đáng tin cậy trong năm qua.",
+                    step3: "Đứng sau động từ liên kết 'become' và trạng từ 'very' -> Cần một tính từ. Ngữ cảnh vế trước đòi đổi nhà cung cấp ('change our suppliers') phản ánh tính chất tiêu cực -> chọn tính từ mang tiền tố phủ định 'unreliable'.",
+                    step4: "Loại B vì nghĩa tích cực mâu thuẫn hành động đổi nhà cung cấp. Loại C, D sai từ loại."
+                }
+            },
+            {
+                heading: "Question 84: Patricia's very ___________ (CREATE). She writes short stories, paints and makes mosaics.",
+                choices: ["creative", "create", "creativity", "creation"],
+                correct: "creative",
+                explanation: {
+                    step1: "A. creative (adj): sáng tạo, giàu óc tưởng tượng.<br>B. create (v): tạo ra.<br>C. creativity (n): tính sáng tạo.<br>D. creation (n): sự sáng tạo, tác phẩm.",
+                    step2: "Patricia rất sáng tạo. Cô ấy viết truyện ngắn, vẽ tranh và làm tranh khảm.",
+                    step3: "Đứng sau hệ động từ tobe 'is' viết tắt và trạng từ chỉ mức độ 'very' -> Cần tính từ mô tả nét tính cách phẩm chất cá nhân, chọn 'creative'.",
+                    step4: "Loại B (động từ), C và D (danh từ) vì các từ loại này không đứng làm bổ ngữ mô tả tính cách sau 'very'."
+                }
+            },
+            {
+                heading: "Question 85: We need your ___________ (SIGN) at the bottom of the page.",
+                choices: ["signature", "sign", "signal", "signatory"],
+                correct: "signature",
+                explanation: {
+                    step1: "A. signature (n): chữ ký (viết tay).<br>B. sign (v/n): ký tên / ký hiệu, biển báo.<br>C. signal (n/v): tín hiệu / ra tín hiệu.<br>D. signatory (n): người ký kết văn bản hành chính.",
+                    step2: "Chúng tôi cần chữ ký của bạn ở dưới cùng của trang giấy.",
+                    step3: "Đứng sau tính từ sở hữu 'your' đóng vai trò làm tân ngữ trực tiếp cho động từ 'need' -> Cần điền một danh từ chỉ hiện vật viết tay là 'signature'.",
+                    step4: "Loại B (động từ), C (tín hiệu không hợp nghĩa). Loại D chỉ đối tượng thực thể người ký kết hiệp ước, không phù hợp bối cảnh ký giấy tờ thường ngày."
+                }
+            },
+            {
+                heading: "Question 86: The fans waved ___________ (EXCITE) as the film star stepped out of the limousine.",
+                choices: ["excitedly", "excited", "exciting", "excitement"],
+                correct: "excitedly",
+                explanation: {
+                    step1: "A. excitedly (adv): một cách hào hứng, phấn khích.<br>B. excited (adj): cảm thấy phấn khích (cảm xúc người).<br>C. exciting (adj): gây phấn khích (tính chất vật).<br>D. excitement (n): sự phấn khích.",
+                    step2: "Các người hâm mộ đã vẫy tay một cách cuồng nhiệt hào hứng khi ngôi sao điện ảnh bước ra khỏi xe limousine.",
+                    step3: "Cần điền một trạng từ (adverb) đứng sau bổ nghĩa cách thức hành động cho động từ thường ở quá khứ 'waved' (vẫy tay như thế nào).",
+                    step4: "Loại B, C (tính từ) và D (danh từ) vì không có chức năng ngữ pháp bổ nghĩa hành vi cho động từ thường hành động."
+                }
+            },
+            {
+                heading: "Question 87: Chickenpox is a highly ___________ (INFECT) disease which many people catch as a child.",
+                choices: ["infectious", "infection", "infect", "infectiously"],
+                correct: "infectious",
+                explanation: {
+                    step1: "A. infectious (adj): có tính lây nhiễm, truyền nhiễm rộng.<br>B. infection (n): sự nhiễm trùng, ca nhiễm.<br>C. infect (v): lây nhiễm.<br>D. infectiously (adv): một cách lây nhiễm.",
+                    step2: "Thủy đậu là một căn bệnh truyền nhiễm mạnh mà nhiều người mắc phải khi còn nhỏ.",
+                    step3: "Đứng sau trạng từ chỉ mức độ 'highly' và đứng trước danh từ 'disease' -> Cần điền một tính từ (adjective) chỉ đặc tính y học của căn bệnh, chọn 'infectious'.",
+                    step4: "Loại B (danh từ), C (động từ), D (trạng từ) do vi phạm cấu trúc từ loại đứng bổ nghĩa trước danh từ trung tâm."
+                }
+            },
+            {
+                heading: "Question 88: There is little ___________ (LIKELY) of the president being re-elected.",
+                choices: ["likelihood", "likely", "unlike", "likable"],
+                correct: "likelihood",
+                explanation: {
+                    step1: "A. likelihood (n): khả năng xảy ra, xác suất.<br>B. likely (adj): có khả năng xảy ra.<br>C. unlike (prep/adj): không giống như.<br>D. likable (adj): dễ mến, đáng yêu.",
+                    step2: "Có rất ít khả năng tổng thống sẽ được tái đắc cử.",
+                    step3: "Cấu trúc tồn tại lượng từ 'There is little + Danh từ không đếm được'. Sau định từ lượng 'little' cần danh từ, ta có từ phù hợp cấu trúc giới từ 'likelihood of something'.",
+                    step4: "Loại B, C, D do chúng là các tính từ hoặc giới từ, không thể đóng vai trò làm danh từ chủ ngữ sau cấu trúc tồn tại 'There is'."
+                }
+            },
+            {
+                heading: "Question 89: The police were unable to ___________ (PROOF) that she had committed the crime.",
+                choices: ["prove", "proof", "proven", "provable"],
+                correct: "prove",
+                explanation: {
+                    step1: "A. prove (v): chứng minh, chứng tỏ.<br>B. proof (n): bằng chứng, chứng cứ.<br>C. proven (adj): đã được chứng minh.<br>D. provable (adj): có thể chứng minh được.",
+                    step2: "Cảnh sát đã không thể chứng minh được rằng cô ấy đã phạm tội.",
+                    step3: "Cấu trúc tính từ chỉ năng lực: 'be unable + to + V (nguyên thể)' (không thể làm gì). Do đó vị trí này cần điền động từ nguyên mẫu của 'proof' là 'prove'.",
+                    step4: "Loại B (danh từ), C và D (tính từ) do không đáp ứng đúng công thức chia động từ nguyên mẫu sau giới từ 'to'."
+                }
+            },
+            {
+                heading: "Question 90: The president's speech went on for so long that I almost died of ___________ (BORE)!",
+                choices: ["boredom", "bore", "boring", "bored"],
+                correct: "boredom",
+                explanation: {
+                    step1: "A. boredom (n): sự buồn chán, nỗi buồn tẻ.<br>B. bore (v): làm cho chán.<br>C. boring (adj): tẻ nhạt.<br>D. bored (adj): cảm thấy chán.",
+                    step2: "Bài phát biểu của tổng thống kéo dài quá lâu đến mức tôi gần như chết vì buồn chán!",
+                    step3: "Cụm động từ chỉ nguyên nhân sức khỏe/tâm lý cố định: 'die of + Noun' (chết vì cái gì). Vị trí sau giới từ 'of' bắt buộc điền danh từ 'boredom'.",
+                    step4: "Loại B (động từ), C và D (tính từ) do sai cấu trúc ngữ pháp quy định đứng sau giới từ làm mục tiêu nguyên nhân."
+                }
+            },
+            {
+                heading: "Question 91: Naomi and Kurt have three children. Naomi also has a daughter from a previous ___________ (MARRY).",
+                choices: ["marriage", "marry", "married", "marriageable"],
+                correct: "marriage",
+                explanation: {
+                    step1: "A. marriage (n): cuộc hôn nhân, sự kết hôn.<br>B. marry (v): kết hôn.<br>C. married (adj): đã kết hôn.<br>D. marriageable (adj): có thể kết hôn, đến tuổi gả chồng.",
+                    step2: "Naomi và Kurt có ba người con. Naomi cũng có một cô con gái riêng từ cuộc hôn nhân trước đó.",
+                    step3: "Đứng sau mạo từ 'a' và tính từ chỉ thứ tự thời gian 'previous' -> Vị trí cuối cụm từ bắt buộc phải là một danh từ số ít, chọn 'marriage'.",
+                    step4: "Loại B (động từ), C và D (tính từ) vì các từ loại này không đứng làm danh từ trung tâm kết thúc một cụm."
+                }
+            },
+            {
+                heading: "Question 92: The film was so ___________ (PREDICT). You knew exactly how it was going to end.",
+                choices: ["predictable", "unpredictable", "predict", "prediction"],
+                correct: "predictable",
+                explanation: {
+                    step1: "A. predictable (adj): có thể đoán trước được, dễ đoán.<br>B. unpredictable (adj): không thể đoán trước, khó lường.<br>C. predict (v): dự đoán.<br>D. prediction (n): sự dự đoán, lời tiên tri.",
+                    step2: "Bộ phim rất dễ đoán trước. Bạn biết chính xác nó sẽ kết thúc như thế nào ngay từ đầu.",
+                    step3: "Cấu trúc hệ từ 'was + so + adj'. Dựa vào câu sau 'knew exactly how it was going to end' (biết chính xác kết cục), chứng tỏ tính chất phim rất dễ đoán -> chọn tính từ khẳng định 'predictable'.",
+                    step4: "Loại B vì mang nghĩa phủ định ngược bối cảnh biết trước nội dung. Loại C, D sai từ loại."
+                }
+            },
+            {
+                heading: "Question 93: Matt is very ___________ (COMPETE). He wants to be number one at everything.",
+                choices: ["competitive", "competition", "competitor", "compete"],
+                correct: "competitive",
+                explanation: {
+                    step1: "A. competitive (adj): có tính ganh đua, hiếu thắng.<br>B. competition (n): cuộc thi đấu.<br>C. competitor (n): đối thủ cạnh tranh.<br>D. compete (v): cạnh tranh.",
+                    step2: "Matt rất hiếu thắng và có tính ganh đua. Anh ấy muốn đứng vị trí số một trong mọi thứ.",
+                    step3: "Đứng sau động từ tobe 'is' và trạng từ 'very' -> Cần một tính từ chỉ tính cách cá nhân. Vế sau ghi 'wants to be number one' (muốn làm số một) thể hiện tính ganh đua lớn, chọn 'competitive'.",
+                    step4: "Loại B, C (danh từ) và D (động từ) do không đáp ứng chức năng làm tính từ chỉ phẩm chất đứng sau 'very'."
+                }
+            },
+            {
+                heading: "Question 94: Harry loves cars and he's so ___________ (KNOWLEDGE) about them.",
+                choices: ["knowledgeable", "knowledge", "know", "known"],
+                correct: "knowledgeable",
+                explanation: {
+                    step1: "A. knowledgeable (adj): có hiểu biết rộng, am hiểu sâu sắc.<br>B. knowledge (n): kiến thức, sự hiểu biết.<br>C. know (v): biết, hiểu.<br>D. known (adj/v-p2): được biết đến.",
+                    step2: "Harry rất yêu thích xe ô tô và anh ấy cực kỳ am hiểu về chúng.",
+                    step3: "Cấu trúc tính từ đi kèm giới từ: 'be knowledgeable about something' nghĩa là am hiểu sâu sắc về lĩnh vực gì đó.",
+                    step4: "Loại B (danh từ), C (động từ). Loại D 'known' mang ý nghĩa bị động được người khác biết tới, không chỉ tri thức sở hữu trong đầu Harry."
+                }
+            },
+            {
+                heading: "Question 95: Air-conditioning is a ___________ (NECESSARY) if you live somewhere like the south of Spain.",
+                choices: ["necessity", "necessary", "necessarily", "necessitate"],
+                correct: "necessity",
+                explanation: {
+                    step1: "A. necessity (n): thứ nhu yếu phẩm bách bộ, sự cần thiết bắt buộc.<br>B. necessary (adj): cần thiết.<br>C. necessarily (adv): một cách tất yếu.<br>D. necessitate (v): bắt phải, đòi hỏi.",
+                    step2: "Hệ thống điều hòa không khí là một thứ nhu yếu phẩm bắt buộc nếu bạn sống ở một nơi như miền nam Tây Ban Nha.",
+                    step3: "Đứng sau mạo từ xác định đơn 'a' đứng làm vị ngữ bổ ngữ câu -> Cần điền một danh từ đếm được chỉ vật dụng thiết yếu là 'necessity'.",
+                    step4: "Loại B (tính từ), C (trạng từ), D (động từ) vì vi phạm lỗi cấu trúc đứng sau mạo từ làm danh từ đơn lập vị ngữ."
+                }
+            },
+            {
+                heading: "Question 96: The index at the back of the book is in ___________ (ALPHABET) order.",
+                choices: ["alphabetical", "alphabet", "alphabetically", "alphabetize"],
+                correct: "alphabetical",
+                explanation: {
+                    step1: "A. alphabetical (adj): thuộc bảng chữ cái.<br>B. alphabet (n): bảng chữ cái.<br>C. alphabetically (adv): theo thứ tự bảng chữ cái.<br>D. alphabetize (v): sắp xếp theo thứ tự chữ cái.",
+                    step2: "Bảng mục lục ở cuối cuốn sách được sắp xếp theo thứ tự bảng chữ cái.",
+                    step3: "Cụm danh từ thuật ngữ cố định trong in ấn xuất bản: 'in alphabetical order' có ý nghĩa là sắp xếp theo thứ tự chữ cái từ A đến Z.",
+                    step4: "Loại B (danh từ), C (trạng từ), D (động từ) do không tạo thành ngữ nghĩa thuật ngữ cố định chính xác đi với danh từ 'order'."
+                }
+            },
+            {
+                heading: "Question 97: The prime minister thinks there may be a ___________ (CONSPIRE) to overthrow him.",
+                choices: ["conspiracy", "conspire", "conspirator", "conspiratorial"],
+                correct: "conspiracy",
+                explanation: {
+                    step1: "A. conspiracy (n): âm mưu, vụ mưu phản bí mật.<br>B. conspire (v): mưu phản, đồng mưu.<br>C. conspirator (n): kẻ đồng mưu phản nghịch.<br>D. conspiratorial (adj): có tính chất mưu phản.",
+                    step2: "Thủ tướng nghĩ rằng có thể có một âm mưu ngầm nhằm lật đổ ông ấy.",
+                    step3: "Đứng sau mạo từ 'a' và đứng trước cụm động từ nguyên mẫu mục đích 'to overthrow' -> Cần điền một danh từ chỉ sự việc/sự kiện hành vi chính trị là 'conspiracy'.",
+                    step4: "Loại B (động từ), D (tính từ). Loại C 'conspirator' là danh từ chỉ người hành vi đơn lẻ, không hợp nghĩa hành động lật đổ chính quyền lớn."
+                }
+            },
+            {
+                heading: "Question 98: In ___________ (COMPARE) with Tokyo, London and Paris are relatively cheap.",
+                choices: ["comparison", "compare", "comparative", "comparatively"],
+                correct: "comparison",
+                explanation: {
+                    step1: "A. comparison (n): sự so sánh.<br>B. compare (v): so sánh.<br>C. comparative (adj): mang tính so sánh.<br>D. comparatively (adv): tương đối, khá là.",
+                    step2: "Trong sự so sánh với Tokyo, London và Paris có giá cả tương đối rẻ.",
+                    step3: "Cấu trúc cụm giới từ cố định đặt đầu câu: 'In comparison with + Noun' mang ý nghĩa là khi đem ra so sánh với cái gì/ai đó.",
+                    step4: "Loại B (động từ), C (tính từ), D (trạng từ) do sai cấu trúc ngữ pháp thành ngữ cố định sau giới từ đơn 'In'."
+                }
+            },
+            {
+                heading: "Question 99: The government is concerned about the significant rise in ___________ (HOMELESS)",
+                choices: ["homelessness", "homeless", "home", "homely"],
+                correct: "homelessness",
+                explanation: {
+                    step1: "A. homelessness (n): nạn vô gia cư, tình trạng không nhà cửa.<br>B. homeless (adj): vô gia cư.<br>C. home (n): mái nhà, tổ ấm.<br>D. homely (adj): giản dị, chân chất.",
+                    step2: "Chính phủ đang lo ngại về sự gia tăng đáng kể của nạn vô gia cư.",
+                    step3: "Đứng sau giới từ chỉ lĩnh vực 'in' cần điền một danh từ trừu tượng chỉ tệ nạn/vấn nạn xã hội, hậu tố '-ness' kết hợp tạo thành danh từ 'homelessness'.",
+                    step4: "Loại B, D vì là tính từ. Loại C danh từ chỉ vật ngôi nhà riêng lẻ cụ thể, mâu thuẫn hoàn toàn với sắc thái lo ngại vấn nạn chính trị xã hội của chính phủ."
+                }
+            },
+            {
+                heading: "Question 100: You can ___________ (SWEET) your tea with honey instead of sugar.",
+                choices: ["sweeten", "sweet", "sweetness", "sweetly"],
+                correct: "sweeten",
+                explanation: {
+                    step1: "A. sweeten (v): làm ngọt, bỏ thêm đường ngọt.<br>B. sweet (adj): ngọt ngào.<br>C. sweetness (n): sự ngọt ngào, độ ngọt.<br>D. sweetly (adv): một cách ngọt ngào.",
+                    step2: "Con có thể làm ngọt tách trà của mình bằng mật ong thay vì sử dụng đường cát trắng.",
+                    step3: "Cấu trúc ngữ pháp đứng sau động từ khuyết thiếu năng lực: 'can + V (nguyên thể)'. Động từ mang ý nghĩa tác động làm ngọt chất lỏng là 'sweeten'.",
+                    step4: "Loại B (tính từ), C (danh từ), D (trạng từ) do không đáp ứng đúng vai trò động từ vị ngữ hành động chính đứng sau từ khiếm khuyết."
+                }
+            }
+        ];
+
+        /* --- THUẬT TOÁN SHUFFLE ĐÁP ÁN NGẪU NHIÊN --- */
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        const quizData = quizDataRaw.map((q) => {
+            const choicesCopy = [...q.choices];
+            shuffleArray(choicesCopy);
+            return { ...q, choices: choicesCopy };
+        });
+
+        let userProgress = {};
+
+        /* --- RENDERING GIAO DIỆN BÀI THI --- */
+        function renderQuiz() {
+            const container = document.getElementById('quiz-container');
+            container.innerHTML = "";
+
+            quizData.forEach((q, qIdx) => {
+                const card = document.createElement('div');
+                card.className = "question-card";
+                card.id = `card-q-${qIdx}`;
+
+                const headerDiv = document.createElement('div');
+                headerDiv.className = "q-header";
+                headerDiv.innerHTML = q.heading;
+                card.appendChild(headerDiv);
+
+                const choicesGrid = document.createElement('div');
+                choicesGrid.className = "choices-grid";
+
+                q.choices.forEach((choiceText) => {
+                    const btn = document.createElement('button');
+                    btn.className = "choice-btn";
+                    btn.innerHTML = choiceText;
+                    btn.onclick = () => checkChoiceAnswer(qIdx, choiceText, btn, q.correct, card);
+                    choicesGrid.appendChild(btn);
+                });
+                card.appendChild(choicesGrid);
+
+                const expDiv = document.createElement('div');
+                expDiv.className = "explanation-container";
+                expDiv.id = `explanation-${qIdx}`;
+                expDiv.innerHTML = `
+                    <div class="exp-heading">💡 GIẢI THÍCH CHI TIẾT TỪ MS LÊ HẰNG</div>
+                    <div class="exp-step">
+                        <span class="exp-step-title">Bước 1: Phân tích từ vựng 4 đáp án:</span>
+                        <div>${q.explanation.step1}</div>
+                    </div>
+                    <div class="exp-step">
+                        <span class="exp-step-title">Bước 2: Dịch nghĩa toàn câu:</span>
+                        <div style="font-style: italic; color: #555;">"${q.explanation.step2}"</div>
+                    </div>
+                    <div class="exp-step">
+                        <span class="exp-step-title">Bước 3: Tại sao chọn đáp án này?</span>
+                        <div style="color: var(--correct-shadow); font-weight:700;">${q.explanation.step3}</div>
+                    </div>
+                    <div class="exp-step">
+                        <span class="exp-step-title">Bước 4: Tại sao 3 đáp án còn lại SAI?</span>
+                        <div>${q.explanation.step4}</div>
+                    </div>
+                `;
+                card.appendChild(expDiv);
+                container.appendChild(card);
+            });
+        }
+
+        /* --- KIỂM TRA ĐÁP ÁN VÀ PHẢN HỒI HIỆU ỨNG TỨC THÌ --- */
+        function checkChoiceAnswer(qIdx, selectedText, clickedBtn, correctText, cardDOM) {
+            const isCorrect = (selectedText === correctText);
+            const parentGrid = clickedBtn.parentElement;
+            const allButtons = parentGrid.querySelectorAll('.choice-btn');
+
+            allButtons.forEach(btn => btn.disabled = true);
+
+            if (isCorrect) {
+                clickedBtn.classList.add('correct-ans');
+                playAudioFeedback('correct');
+                triggerConfettiEffect();
+                userProgress[`q-${qIdx}`] = true;
+            } else {
+                clickedBtn.classList.add('wrong-ans');
+                allButtons.forEach(btn => {
+                    if (btn.innerText === correctText) {
+                        btn.classList.add('correct-ans');
+                    }
+                });
+                playAudioFeedback('wrong');
+                cardDOM.classList.add('shake-animation');
+                userProgress[`q-${qIdx}`] = false;
+            }
+
+            document.getElementById(`explanation-${qIdx}`).style.display = "block";
+        }
+
+        /* --- CHẤM ĐIỂM TỔNG KẾT VÀ HIỂN THỊ NHẬN XÉT ĐỘNG VIÊN --- */
+        function submitExam() {
+            let totalQuestions = quizData.length;
+            let correctCount = 0;
+
+            for (let i = 0; i < totalQuestions; i++) {
+                if (userProgress[`q-${i}`] === true) {
+                    correctCount++;
+                }
+            }
+
+            const scorePercentage = (correctCount / totalQuestions) * 100;
+            let commentText = "";
+
+            if (scorePercentage < 50) {
+                commentText = "Điểm lần này chưa cao lắm, con cố gắng đọc kỹ giải thích đáp án và làm lại nha. Cô tin con sẽ làm tốt hơn ở lần sau!";
+            } else if (scorePercentage >= 60 && scorePercentage <= 80) {
+                commentText = "Con đã có tiến bộ khá ổn rồi, con cố gắng đọc kỹ giải thích đáp án và làm lại nha. Cô tin con sẽ làm tốt hơn ở lần sau!";
+            } else if (scorePercentage >= 90) {
+                commentText = "Làm tốt lắm, con cố gắng ring điểm 10 ở lần sau nha!";
+            } else {
+                commentText = "Con làm bài khá tốt! Hãy rà soát lại các câu làm sai qua khung giải thích chi tiết của cô để tích lũy kiến thức thật chắc chắn nha!";
+            }
+
+            document.getElementById('score-text').innerText = `${correctCount} / ${totalQuestions}`;
+            document.getElementById('comment-text').innerText = commentText;
+            document.getElementById('result-modal').style.display = "flex";
+        }
+
+        function closeModal() {
+            document.getElementById('result-modal').style.display = "none";
+            userProgress = {}; 
+            shuffleArray(quizData);
+            renderQuiz();
+            window.scrollTo({ top: 0, behavior: 'smooth' }); 
+        }
+
+        window.onload = () => {
+            initBackgroundPatterns();
+            renderQuiz();
+        };
+    </script>
+</body>
+</html>
